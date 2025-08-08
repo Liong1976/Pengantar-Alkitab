@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentasi: Pengantar Alkitab</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* Base styles and font */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111827; /* bg-gray-900 */
+            color: #F9FAFB; /* text-gray-50 */
+            overflow: hidden; /* Prevent body scroll */
+        }
+
+        /* Custom Colors */
+        :root {
+            --primary-color: #bd3939;
+            --secondary-color: #d08a82;
+            --accent-color-1: #ffe5de;
+            --accent-color-2: #84aee1;
+        }
+
+        .text-primary { color: var(--primary-color); }
+        .bg-primary { background-color: var(--primary-color); }
+        .text-secondary { color: var(--secondary-color); }
+        .text-accent-1 { color: var(--accent-color-1); }
+        .text-accent-2 { color: var(--accent-color-2); }
+        
+        /* Slide transition */
+        .slide {
+            transition: opacity 0.5s ease-in-out;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            opacity: 0;
+            visibility: hidden;
+            overflow-y: auto; /* Enable vertical scroll on slides */
+        }
+        
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            z-index: 10;
+        }
+
+        /* Bullet point reveal transition */
+        .revealable {
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+            transform: translateY(10px);
+            transition-property: opacity, transform;
+        }
+
+        .revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Italic and Bold styles */
+        em {
+            font-style: italic;
+            color: #cbd5e1; /* text-slate-300 */
+        }
+        strong {
+            font-weight: 700; /* font-bold */
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+<body class="bg-gray-900">
+
+    <main id="presentation-container">
+        <!-- Slide 1: Title Slide -->
+        <div class="slide flex flex-col items-center justify-center text-center p-8 active">
+            <div class="mb-8">
+                <i data-lucide="book-open" class="w-24 h-24 md:w-32 md:h-32 text-secondary"></i>
+            </div>
+            <h1 class="font-black text-primary text-5xl md:text-6xl lg:text-7xl">Pengantar Alkitab</h1>
+        </div>
+
+        <!-- Content slides will be injected here by JavaScript -->
+    </main>
+
+    <!-- Navigation Controls -->
+    <div class="fixed bottom-0 left-0 right-0 bg-gray-900 bg-opacity-80 backdrop-blur-sm p-4 z-20">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <button id="prev-btn" class="flex items-center gap-2 px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+                <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                <span>Sebelumnya</span>
+            </button>
+            <div id="slide-counter" class="text-lg font-semibold">1 / N</div>
+            <button id="next-btn" class="flex items-center gap-2 px-4 py-2 bg-primary hover:opacity-90 rounded-lg transition-colors">
+                <span>Berikutnya</span>
+                <i data-lucide="arrow-right" class="w-5 h-5"></i>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const presentationContent = `
+# Allah yang Berkomunikasi
+- Allah **Tritunggal** yang berkomunikasi dari kekal
+- Pewahyuan (*revelation*) adalah Allah, Sang Pencipta, menyatakan diri-Nya di dalam bahasa yang dimengerti oleh ciptaan-Nya, manusia, agar Ia dapat dikenal.
+
+# Yohanes Calvin
+>”Sebab, siapa, bahkan yang memiliki kecerdasan rendah, yang tidak mengerti bahwa, seperti yang biasa dilakukan perawat terhadap bayi, Tuhan cenderung agak ‘cadel’ saat berbicara kepada kita? Dengan demikian, cara bicara seperti itu tidak begitu mengungkapkan dengan jelas seperti apa Tuhan itu, melainkan menyesuaikan pengetahuan tentang-Nya dengan kapasitas kita yang terbatas. Untuk melakukan ini, Ia harus turun jauh di bawah keagungan-Nya.”
+
+# Wahyu Umum
+- **Definisi**: Pernyataan Allah kepada semua orang dan bertujuan pengenalan yang umum tentang Allah
+- **Sarana**: ciptaan (Mzm. 19:2, “Langit menceritakan kemuliaan Allah“), hati nurani manusia (kesadaran moral yang ada sejak manusia lahir), kerinduan untuk mencari dan terhubung dengan *the Greater being*
+- **Tujuan**: Keberadaan pribadi Allah yang super kreatif, Sang Penopang alam semester, dan sumber moralitas.
+
+# Wahyu Khusus
+- Wahyu umum tidak membawa pengenalan yang cukup kepada Allah, berkaitan dengan sifat-sifat-Nya, juga rencana-Nya serta kehendak-Nya bagi manusia.
+- **Sarana**: Yesus Kristus, Sang Firman yang menjadi manusia (Yoh. 1:14) dan Firman Tuhan yang diinspirasikan oleh Roh Kudus.
+
+# 2 Timotius 3:16
+>”Seluruh Kitab Suci diilhamkan (*dihembuskan*) Allah dan bermanfaat untuk mengajar, untuk menyatakan kesalahan, untuk memperbaiki kelakuan, dan untuk mendidik orang dalam kebenaran.”
+
+# Inspirasi Alkitab
+- Kepengarangan ganda: Allah (melalui Pribadi Roh Kudus) pengarang utama dan manusia adalah pengarang sekunder
+- Proses inspirasi meliputi persiapan Allah di dalam diri para penulis Alkitab dalam hal: pengalaman hidup, potensi-potensi dan bakat-bakat, tempat tinggal, kemampuan berbahasa dan sebagainya.
+- Inspirasi menyangkut seluruh Alkitab dari Kejadian-Wahyu (*plenary*)
+- Setiap kata yang ditulis, bukan cuma konsep-konsep utamanya saja (*verbal*)
+
+# Yang *Bukan* Inspirasi
+- Buku yang jatuh dari surga/langit
+- Para penulis didikte oleh Allah
+- Inspirasi terbatas: hanya gagasan-gagasan atau konsep-konsep mendasar, lalu para penulis mengembangkan dengan pemikiran mereka sendiri
+- Alkitab mengandung Firman Tuhan dan menjadi Firman Tuhan ketika Roh Kudus menerangi pembacanya.
+
+# Inerrancy (Ketidakbersalahan Alkitab)
+- Alkitab pada naskah aslinya, tanpa salah dalam hal iman dan moral. Alkitab juga benar dalam sejarah, geografi, dan ilmu pengetahuan sesuai **konteks** penulisannya.
+- Contohnya:
+	- Empat penjuru bumi (Yes. 11:12; Why. 7:1)
+	- “Dunia” dari sudut pandang penulis Injil Lukas adalah daerah kekuasaan kekaisaran Romawi (Eropa, Afrika Utara, dan Timur Tengah) (Luk. 2:1)
+	- Biji sesawi adalah “yang paling kecil dari semua benih” (Mat. 13:32), mungkin ada benih lain yang lebih kecil yang mereka belum tahu.
+
+# Infallibility (Ketidakgagalan Alkitab)
+- Alkitab tidak gagal dalam mencapai tujuannya yang telah ditetapkan oleh Allah yang sempurna, Mahakuasa, dan tidak pernah gagal.
+- “Demikianlah firman-Ku yang keluar dari mulut-Ku: ia tidak akan kembali kepada-Ku dengan sia-sia, tetapi akan melaksanakan apa yang Kukehendaki, dan akan berhasil dalam apa yang Kusuruhkan kepadanya” (Yes. 55:11).
+
+# Sola Scriptura Vs Solo Scriptura
+- Sola Scriptura: Alkitab adalah **standar** penguji otoritas lain, termasuk tradisi gereja, kredo, pengalaman pribadi, dan akal budi.
+- Solo Scriptura: Alkitab adalah satu-satunya otoritas dan sumber kebenaran.
+- Tanggapan:
+	- Kita juga mengakui otoritas-otoritas lainnya: pengakuan iman, tradisi gereja, dan doktrin gereja.
+	- Kita juga memakai sumber lain seperti: tradisi dan akal budi.
+	- Selain Alkitab, semua itu bisa salah dan harus tunduk kepada otoritas Alkitab.
+
+# Aplikasi
+- Alkitab bukan objek untuk kita teliti, tetapi subjek yang menuntun dan mengoreksi hati dan hidup kita (2 Tim. 3:16).
+- Kita harus memiliki kerendahan hati seorang murid untuk mau terus belajar dan diubahkan oleh kehendak Allah.
+- Alkitab seharusnya menjadi sumber dan otoritas utama hidup kita. Bukan apa kata orang, termasuk kata pendeta.
+
+# Dari Lisan kepada Tulisan
+- Tradisi lisan menjadi bagian dunia Perjanjian Lama dan Perjanjian Baru
+- **Perjanjian Lama**: Kisah-kisah para patriakh dan sejarah Israel diwariskan secara lisan sebelum akhirnya ditulis oleh Musa dan para nabi.
+- **Perjanian Baru**: kehidupan, kematian, dan kebangkitan Tuhan Yesus diteruskan secara lisan oleh para murid dan saksi mata kemudian akhirnya ditulis (injil pertama yang ditulis adalah Markus sekitar tahun 60-an) agar untuk memenuhi kebutuhan komunitas tertentu.
+
+# Penyalinan Alkitab
+- Naskah asli Alkitab mengalami penyalinan berulang-ulang mengingat belum ada teknologi untuk menggandakan tulisan pada waktu itu.
+- Dalam proses penyalinan itu ada kemungkinan terjadi kesalahan karena: kelalaian/inisiatif dari penyalin atau pendikte.
+- Perbedaan salinan terjadi pada 1% Perjanjian Baru, dan tidak ada satu pun doktrin Kristen yang dipengaruhi oleh varian teks yang diperdebatkan.
+
+# Salinan-Salinan Alkitab Dapat Diandalkan: Jumlah yang Banyak
+- Jumlah yang sangat banyak: hampir 5.700 naskah Yunani kuno dan lebih dari 19.000 naskah dalam bahasa lain seperti: Latin kuno, Suria, dan Koptik.
+	- Bandingkan: naskah *Iliad* karya Homer yang hanya memiliki kira-kira 643 jumlah salinan.
+
+# Salinan-Salinan Alkitab Dapat Diandalkan: Salinan yang Sangat Tua
+- Salinan-salinan yang sangat awal hanya terpaut 30-40 tahun dari teks-teks injil ditulis.
+	- Bandingkan: naskah *Iliad* dari Homer yang salinan paling tuanya terpaut 500 tahun dari saat naskah itu ditulis.
+
+# Salinan-Salinan Alkitab Dapat Diandalkan: Akurasi Perjanjian Lama
+- Penemuan Gulungan Laut Mati pada tahun 1947.
+- Gulungan teks Perjanjian Lama yang disalin pada abad pertama: 95% identik dengan salinan tertua yang kita miliki sebelumnya. Lima persen perbedaan tidak mengubah makna.
+
+# Kanonisasi Perjanjian Lama
+- Kanon berarti “standar” atau “aturan,”
+- Kita mengikuti kanon Yahudi, hanya susunan kitab-kitab yang berbeda
+- TANAKH:
+	- Taurat,
+	- Nebiim (21 kitab) termasuk di dalamnya Yosua, Hakim-Hakim, 1-2 Samuel, 1-2 Raja-Raja)
+	- Kethubim (13 kitab), termasuk Rut, Ester, Daniel, Ezra, Nehemia, 1-2 Tawarikh, Ratapan dan Ester
+
+# Kanonisasi Perjanjian Baru 1
+- Proses organik gereja mula-mula
+- Beberapa bapa gereja seperti Polikarpus (salah satu murid Rasul Yohanes, 69-155 M) dan Papias (60-130 M) telah mengutip beberapa bagian dari Perjanjian Baru.
+- Ditemukan daftar 22 dari 27 kitab-kitab Perjanjian Baru di dalam kanon yang disebut Muratorian Canon (Abad kedua M). Kitab-kitab yang tidak termasuk adalah: Ibrani, Yakobus, 1 dan 2 Petrus dan 3 Yohanes.
+- Mulai abad ke-tiga, kitab-kitab tersebut mulai dianggap sebagai bagian dari kanon PB. Misalnya ditulis oleh salah seorang bapak gereja Athanasius (ca 296-373) pada tahun 367.
+
+# Kanonisasi Perjanjian Baru 2
+- Konsili-konsili tidak memperdebatkan kitab mana yang adalah Firman Tuhan tetapi mengonfirmasi yang diakui oleh gereja-gereja.
+- **Konsili Laodikia** (ca 363): Daftar kanon terdiri dari PB saat ini **dikurangi kitab Wahyu**.
+- Konsili **Hippo Regius in Afrika Utara** (393): yang menemukan dan **menegaskan** Perjanjian Baru 27 kitab yang ada saat ini.
+- Konsili **Carthage** (397): menyetujui keputusan pada konsili sebelumnya.
+
+# Kriteria Kanon Perjanjian Baru
+- **Apostolisitas**: Ditulis oleh para rasul atau orang yang dekat dengan para Rasul. Yang bukan rasul adalah: Markus (pembantu Petrus) dan Lukas (rekan pelayanan Paulus).
+- **Orthodoksi**: Mengandung ajaran yang sesuai dengan pengajaran sehat gereja mula-mula (salah satunya Pengakuan Iman Rasuli).
+- **Waktu penulisan**: Ditulis pada masa para rasul, yaitu dalam rentang waktu sekitar tahun 40-akhir abad pertama.
+- **Penggunaan oleh gereja**: Apakah kitab-kitab tersebut telah digunakan oleh gereja-gereja secara menyeluruh.
+
+# Cerita Agung Alkitab: Enam Babak
+- Alkitab adalah sebuah cerita agung yang saling berhubungan dan utuh
+- (1) Penciptaan
+- (2) Kejatuhan
+- (3) Penebusan Dimulai
+- Interlude
+- (4) Datangnya Sang Raja
+- (5) Penyebaran Kabar tentang Raja
+- (6) Kedatangan Kembali Sang Raja
+
+# Cerita Agung Alkitab 2
+>“Jika kita membiarkan Alkitab menjadi terpecah-pecah, Alkitab berisiko terserap ke dalam cerita lain yang membentuk budaya kita, dan dengan demikian Alkitab akan berhenti membentuk hidup kita sebagaimana seharusnya. …. Jika sebagai orang percaya kita membiarkan cerita ini (alih-alih Alkitab) menjadi dasar pemikiran dan tindakan kita, maka hidup kita tidak akan mewujudkan kebenaran Kitab Suci, tetapi kebohongan dari budaya yang penuh penyembahan berhala.” Craig Bartholomew and Michael Goheen, *The Drama of Scripture*.
+
+# 1. Penciptaan: *Worldview Counter*
+- Kisah penciptaan mewakili cara pandang dunia mendasar dari setiap budaya/bangsa.
+- Israel sebagai bangsa yang baru keluar dari Mesir dan akan tinggal di Kanaan.
+- Ditulis sebagai *worldview counter* dari pemahaman budaya lokal.
+- Jenis tulisan bukan ilmiah tetapi puisi dengan tujuan untuk *counter* mitos-mitos penciptaan bangsa-bangsa sekitar.
+
+# 1. Penciptaan: *Worldview Counter* (Enuma Elish)
+- Penciptaan dunia terjadi akibat pertarungan antara dewa Marduk dan dewa lain (Tiamat) dan naga-naganya. Setelah terjadi peperangan Marduk memang dan menjadikan dua potong tubuh Tiamat sebagai langit dan bumi.
+- Manusia diciptakan dari darah, Kingu, panglima perang Tiamat. Manusia-manusia diciptakan untuk menjadi budak-budak yang harus menyenangkan hati dewa Marduk.
+- Dapatkah Anda menemukan perbedaan-perbedaan dengan catatan penciptaan di Kejadian 1?
+
+# 1. Penciptaan: *Worldview Counter* (Mesir)
+- Bangsa Mesir percaya bahwa matahari adalah dewa tertinggi dan benda-benda langit lainnya adalah dewa-dewa lainnya.
+- Bandingkan kisah penciptaan dalam Alkitab.
+- Kejadian 1:16: tidak disebut “matahari” dan “bulan,” tetapi “benda penerang lebih besar” dan “benda penerang lebih kecil,” mengapa?
+
+# 1. Penciptaan: Allah Mendirikan Kerajaan-Nya
+- Dunia adalah kerajaan Allah.
+- Allah sebagai Raja yang berdaulat.
+- Perintah-Nya adalah kuasa yang menciptakan.
+- Ia tidak memerintah dari jauh, tetapi dekat dengan manusia.
+- Manusia adalah gambar dan rupa Allah yang merupakan duta-duta Allah untuk menyatakan kemuliaan Allah di bumi.
+
+# 1. Penciptaan: Keadaan Ideal-Dunia
+- Sangat baik
+- Teratur vs kacau balau sebelum penciptaan
+	- Pembentukan (terang, langit, daratan dan laut) ⇒ Pengisian (benda penerang, burung dan ikan, binatang darat dan manusia)
+- Menyatakan kemuliaan Allah
+
+# 1. Penciptaan: Keadaan Ideal-Manusia
+- Menikmati persekutuan dengan Allah
+- Menyatakan kemuliaan Allah
+- Hidup dalam komunitas yang damai
+
+# 2. Kejatuhan: Esensi
+- Hasrat untuk otonom dari kedaulatan Allah
+	- Otonomi: menjadikan diri sendiri sebagai sumber benar/salah, baik/buruk, benar/keliru
+- Pemberontakan pada kovenan: menolak untuk taat dan percaya pada Raja yang benar
+	- Taat dan percaya ⇒ kehidupan dan berkat
+	- Ketidaktaatan dan ketidakpercayaan ⇒ kematian dan kutuk
+
+# 2. Kejatuhan: Konsekuensi
+- Keterpisahan dari Allah (Kej. 3:8, 23)
+- Relasi yang rusak antara Adam dan Hawa (Kej. 3:12, 16)
+- Kematian (Kej. 3:19)
+- Ciptaan lain terkutuk (Kej. 3:17)
+
+# 3. Penebusan Dimulai: Sang Raja Memilih Israel
+- Allah tidak meninggalkan manusia dan ciptaan-Nya (injil yang pertama, Kej. 3:15).
+- Pemberontakan manusia yang berpuncak pada pembangunan menara Babel.
+- Dilanjutkan dengan pemilihan Abraham dan mengikat kovenan dengannya dan keturunannya.
+- Bangsa Israel diperbudak di Mesir.
+
+# 3. Penebusan Dimulai: Tanah untuk Umat-Nya
+- Tanah Perjanjian seperti Taman Eden yang kedua: tempat Israel hidup dalam taat dan percaya kepada Sang Raja untuk mendapatkan shalom.
+- Kenyataannya mereka mengulangi kesalahan Adam dan Hawa (ketidaktaatan dan ketidakpercayaan) dari mulai masa Hakim-Hakim sampai kepada Raja-Raja.
+- Tahun 722 SM kerajaan Utara dibuang ke Asyur dan tahun 587/6 SM, kerajaan Yehuda dibuang ke Babel.
+
+# Interlude: Umat-Nya Menantikan Sang Raja
+- Di antara PL dan PB membentang selama 400 tahun
+- Israel telah kembali dari pembuangan, tetapi masih menantikan datangnya Raja yang sesungguhnya.
+- Malahan mereka dijajah oleh bangsa Yunani dan Romawi.
+- Tumbuh keyakinan yang lebih jelas tentang kebangkitan orang mati.
+- Indentitas keyahudian semakin kental: Yahudi vs non-Yahudi
+- Pengharapan mesianik semakin besar.
+
+# Interlude: Strategi-Strategi Menghadirkan Raja
+- Farisi: ketaatan total kepada Taurat dan memisahkan diri dari orang Yahudi yang tidak sungguh-sungguh melakukan Taurat.
+- Saduki: kompromistis terhadap penguasa Romawi.
+- Eseni: mengasingkan diri dari masyarakat sipil dan spirtual yang dianggap sudah korup
+- Zealot: melawan Romawi dengan senjata
+
+# 4. Kedatangan Sang Raja: Penebusan Terlaksana
+>Kerajaan Allah adalah: Kuasa Allah di dalam Kristus melalui Roh untuk memulihkan ciptaan (terutama umat manusia) agar kembali hidup di bawah pemerintahan Allah.
+
+# 4. Kedatangan Sang Raja: Penebusan Terlaksana
+- Kehidupan, kematian, dan kebangkitan Tuhan Yesus adalah klimaks dari Cerita Agung Alkitab.
+- Sang Raja yang tidak sesuai harapan:
+	- Kerendahan hati dan tanpa kekerasan
+	- Kasih kepada semua orang, termasuk musuh
+	- Menderita untuk menebus dosa
+	- Musuh utama bukan Roma tetapi si Jahat
+
+# 4. Kedatangan Sang Raja: Tanda-tanda Sang Raja
+- Penyembuhan penyakit
+- Pengampunan dosa
+- Kuasa atas si Jahat
+- Kekuasaan atas alam
+- Orang-orang yang terpinggirkan diterima
+
+# 4. Kedatangan Sang Raja: Tanda-tanda Sang Raja
+- Puncak tanda-tanda Sang Raja: kebangkitan Yesus dari kematian
+- Cicipan dan awal mula dari pemulihan atas ciptaan yang rusak karena dosa
+
+# 5. Penyebaran Kabar tentang Raja: Dari Yerusalem Ke Roma
+- Pencurahan Roh Kudus menjadi tanda akan datang kerajaan Allah.
+- Roh Kudus memampukan para murid untuk melakukan misi dan menjadi saksi Kristus.
+- Roh Kudus juga memampukan komunitas umat percaya yang mempraktikkan nilai-nilai kerajaan Allah: sukacita, kasih, dan berbagi kepada kaum miskin.
+- Misi kepada orang non-Yahudi (Samaria dan Yunani) yang sangat radikal terhadap konsep misi orang Yahudi.
+
+# 5. Penyebaran Kabar tentang Raja: Sampai Ke Ujung Bumi
+- Kita sekarang ada pada babak ini.
+- Cerita Alkitab bukan sesuatu yang terpisah dari kehidupan kita, karena kita turut berperan dalam Drama Agung Allah.
+- Already but not yet.
+- Gereja dipanggil untuk menyatakan nilai-nilai kerajaan Allah di dunia ini, sekarang ini, sebagai cicipan dari kerajaan Allah yang akan datang:
+	- Keadilan
+	- Kasih
+	- Kemurahan
+	- Shalom
+
+# 6. Datangnya Sang Raja: Penebusan Lengkap
+- Allah memerintah sepenuhnya atas umat-Nya dan mengalahkan si Jahat.
+- Allah mengembalikan keadaan manusia dan bumi seperti sebelum kejatuhan, bahkan lebih lagi.
+- Allah berdiam bersama-sama dengan umat-Nya di bumi yang baru selamanya.
+- Semua akibat dosa dihapuskan: kematian, penderitaan, sakit penyakit, rusaknya relasi antara manusia dan Allah, antar manusia, antar manusia dan alam.
+
+# 6. Datangnya Sang Raja: Langit dan Bumi Baru (Pandangan Salah)
+- Anihilistik: Bumi akan dihancurkan
+- Masa Depan: Kerajaan datang di masa depan
+- Individualistik: Keselamatan adalah pelarian individu kepada Tuhan
+- Spiritualistik: Kerajaan bersifat halus, surga spiritual
+- Vertikal: Kerajaan ada “di atas sana”
+
+# 6. Datangnya Sang Raja: Langit dan Bumi Baru (Pandangan Benar)
+- Pemulihan; bukan penghancuran
+- Masa kini dan masa depan; bukan hanya masa depan (“sudah tetapi belum”)
+- Kosmis; bukan individualistik
+- Penciptaan; bukan spiritual
+- Historis; bukan vertikal
+`;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const presentationContainer = document.getElementById('presentation-container');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const slideCounter = document.getElementById('slide-counter');
+
+            let currentSlideIndex = 0;
+            let slides = [];
+
+            // --- Slide Generation ---
+            function parseContent() {
+                const rawSlides = presentationContent.trim().split('\n# ').map(s => s.trim());
+                rawSlides.forEach(rawSlide => {
+                    const lines = rawSlide.split('\n');
+                    const title = lines[0].replace(/^#\s*/, '');
+                    const content = lines.slice(1);
+                    createSlide(title, content);
+                });
+            }
+
+            function getIconForTitle(title) {
+                // Use a cleaned-up version of the title for matching, without formatting.
+                const cleanTitle = title.replace(/\*/g, '').toLowerCase();
+                
+                if (cleanTitle.includes('bukan inspirasi')) return 'shield-off';
+                if (cleanTitle.includes('alkitab')) return 'bible';
+                if (cleanTitle.includes('komunikasi')) return 'message-circle';
+                if (cleanTitle.includes('calvin')) return 'user-check';
+                if (cleanTitle.includes('wahyu')) return 'sunrise';
+                if (cleanTitle.includes('inspirasi')) return 'feather';
+                if (cleanTitle.includes('inerrancy') || cleanTitle.includes('infallibility')) return 'shield-check';
+                if (cleanTitle.includes('scriptura')) return 'scroll-text';
+                if (cleanTitle.includes('aplikasi')) return 'edit';
+                if (cleanTitle.includes('lisan') || cleanTitle.includes('tulisan')) return 'file-text';
+                if (cleanTitle.includes('penyalinan') || cleanTitle.includes('salinan')) return 'copy';
+                if (cleanTitle.includes('kanon')) return 'library';
+                if (cleanTitle.includes('cerita') || cleanTitle.includes('babak')) return 'milestone';
+                if (cleanTitle.includes('penciptaan')) return 'sparkles';
+                if (cleanTitle.includes('kejatuhan')) return 'bomb';
+                if (cleanTitle.includes('penebusan')) return 'heart-handshake';
+                if (cleanTitle.includes('interlude')) return 'hourglass';
+                if (cleanTitle.includes('raja')) return 'crown';
+                if (cleanTitle.includes('penyebaran')) return 'globe';
+                return 'presentation';
+            }
+
+            function createSlide(title, content) {
+                const slideEl = document.createElement('div');
+                slideEl.className = 'slide p-8 md:p-12 lg:p-16';
+
+                function parseLine(text) {
+                    return text
+                        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                        .replace(/\(\*(.*?)\*\)/g, '(<em>$1</em>)')
+                        .replace(/(?<!\*)\*([^\*]+)\*(?!\*)/g, '<em>$1</em>');
+                }
+                
+                // CORRECTED LOGIC: Determine icon from raw title, then parse title for display.
+                const iconName = getIconForTitle(title);
+                const parsedTitle = parseLine(title);
+
+                let slideHTML = `
+                    <div class="max-w-5xl mx-auto">
+                        <div class="flex items-center gap-4 mb-8">
+                            <i data-lucide="${iconName}" class="w-12 h-12 md:w-16 md:h-16 text-secondary flex-shrink-0"></i>
+                            <h2 class="font-bold text-primary text-4xl md:text-5xl lg:text-6xl">${parsedTitle}</h2>
+                        </div>
+                        <div class="space-y-4 md:space-y-6">
+                `;
+
+                if (content.length > 0 && content[0].startsWith('>')) {
+                     const blockquoteContent = parseLine(content.join(' ').substring(1));
+                     slideHTML += `<blockquote class="revealable border-l-4 border-secondary pl-4 text-xl md:text-2xl lg:text-3xl text-gray-300">${blockquoteContent}</blockquote>`;
+                } else {
+                    slideHTML += '<ul class="space-y-4 md:space-y-6">';
+                    let listLevel = 0;
+                    content.forEach(line => {
+                        line = line.trim();
+                        if (!line) return;
+
+                        const isSubItem = line.startsWith('\t') || line.startsWith('    ');
+                        const rawContent = line.replace(/^(-|\t)\s*/, '');
+                        const itemContent = parseLine(rawContent);
+                        
+                        if (isSubItem && listLevel === 0) {
+                            slideHTML += '<ul class="ml-8 md:ml-12 space-y-3 md:space-y-4">';
+                            listLevel = 1;
+                        } else if (!isSubItem && listLevel === 1) {
+                            slideHTML += '</ul>';
+                            listLevel = 0;
+                        }
+
+                        const icon = isSubItem ? 'arrow-right' : 'chevron-right';
+                        const colorClass = isSubItem ? 'text-accent-2' : 'text-accent-1';
+
+                        slideHTML += `
+                            <li class="revealable flex items-start gap-3 md:gap-4 text-xl md:text-2xl lg:text-3xl">
+                                <i data-lucide="${icon}" class="${colorClass} w-6 h-6 md:w-8 md:h-8 mt-1 flex-shrink-0"></i>
+                                <span>${itemContent}</span>
+                            </li>
+                        `;
+                    });
+                     if (listLevel === 1) slideHTML += '</ul>';
+                    slideHTML += '</ul>';
+                }
+
+                slideHTML += '</div></div>';
+                slideEl.innerHTML = slideHTML;
+                presentationContainer.appendChild(slideEl);
+            }
+
+            // --- Initialization ---
+            function init() {
+                parseContent();
+                slides = document.querySelectorAll('.slide');
+                updateSlideVisibility();
+                lucide.createIcons();
+            }
+
+            // --- Navigation Logic ---
+            function updateNavButtons() {
+                prevBtn.disabled = currentSlideIndex === 0;
+            }
+
+            function updateSlideVisibility() {
+                slides.forEach((slide, index) => {
+                    slide.classList.toggle('active', index === currentSlideIndex);
+                });
+                slideCounter.textContent = `${currentSlideIndex + 1} / ${slides.length}`;
+                updateNavButtons();
+            }
+
+            function showNext() {
+                const currentSlide = slides[currentSlideIndex];
+                const revealableItems = currentSlide.querySelectorAll('.revealable:not(.revealed)');
+
+                if (revealableItems.length > 0) {
+                    revealableItems[0].classList.add('revealed');
+                } else {
+                    if (currentSlideIndex < slides.length - 1) {
+                        currentSlideIndex++;
+                        updateSlideVisibility();
+                    }
+                }
+            }
+
+            function showPrev() {
+                if (currentSlideIndex > 0) {
+                    const currentSlide = slides[currentSlideIndex];
+                    currentSlide.querySelectorAll('.revealed').forEach(item => item.classList.remove('revealed'));
+
+                    currentSlideIndex--;
+                    updateSlideVisibility();
+                }
+            }
+
+            // --- Event Listeners ---
+            nextBtn.addEventListener('click', showNext);
+            prevBtn.addEventListener('click', showPrev);
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight') {
+                    e.preventDefault();
+                    showNext();
+                } else if (e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    showPrev();
+                }
+            });
+
+            init();
+        });
+    </script>
+</body>
+</html>
